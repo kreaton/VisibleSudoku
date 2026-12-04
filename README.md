@@ -28,6 +28,10 @@ On iPhone: open the site in Safari → Share → Add to Home Screen for full-scr
 Every push to `main` builds the app and deploys it to GitHub Pages via
 [.github/workflows/pages.yml](.github/workflows/pages.yml).
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
+
 ## License & Authorship
 
 This project is distributed under the terms of the [MIT License](LICENSE).
