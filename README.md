@@ -8,7 +8,7 @@
 <img src="wwwroot/icon-192.png" alt="VisibleSudoku icon" width="96" align="right" />
 
 Sudoku for people with poor eyesight: huge bold digits, high-contrast light and dark themes, large buttons,
-four difficulty levels, and a layout that fits an iPhone screen without scrolling.
+five difficulty levels, and a layout that fits an iPhone screen without scrolling.
 
 **Play it:** https://kreaton.github.io/VisibleSudoku/
 
@@ -22,6 +22,7 @@ On iPhone: open the site in Safari → Share → Add to Home Screen for full-scr
 - Easy: 42+ clues; solvable with "naked singles" only
 - Medium: ~34 clues; solvable with naked + hidden singles
 - Hard: ~29 clues; unique solution
+- Master: ~26 clues; unique solution that normally needs more than singles
 - Expert: ~24 clues; unique solution that is not solvable by singles alone
 
 ## Deployment

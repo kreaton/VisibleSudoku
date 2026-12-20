@@ -2,7 +2,8 @@ using System.Numerics;
 
 namespace VisibleSudoku.Game;
 
-public enum Difficulty { Easy, Medium, Hard, Expert }
+// Saved games store the number, so keep existing values when adding levels.
+public enum Difficulty { Easy = 0, Medium = 1, Hard = 2, Master = 4, Expert = 3 }
 
 /// <summary>Sudoku generator and solver. Cells are indexed 0..80 (row-major); 0 means empty.</summary>
 public static class SudokuEngine
@@ -20,8 +21,8 @@ public static class SudokuEngine
     {
         var solution = RandomSolution(rng);
 
-        // Expert puzzles should not be solvable with simple singles; try a few times.
-        int attempts = difficulty == Difficulty.Expert ? 6 : 1;
+        // Master and Expert puzzles should not be solvable with simple singles; try a few times.
+        int attempts = difficulty is Difficulty.Master or Difficulty.Expert ? 6 : 1;
         int[] best = Carve(solution, difficulty, rng);
         for (int a = 1; a < attempts && SolveBySingles(best, hidden: true); a++)
             best = Carve(solution, difficulty, rng);
@@ -31,7 +32,7 @@ public static class SudokuEngine
 
     static int[] Carve(int[] solution, Difficulty d, Random rng)
     {
-        int target = d switch { Difficulty.Easy => 42, Difficulty.Medium => 34, Difficulty.Hard => 29, _ => 24 };
+        int target = d switch { Difficulty.Easy => 42, Difficulty.Medium => 34, Difficulty.Hard => 29, Difficulty.Master => 26, _ => 24 };
         var puzzle = (int[])solution.Clone();
         var order = Enumerable.Range(0, 81).OrderBy(_ => rng.Next()).ToArray();
         int clues = 81;
